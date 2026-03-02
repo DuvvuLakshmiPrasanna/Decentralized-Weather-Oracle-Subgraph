@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+subgraph/node_modules/
+
+# Build outputs
+artifacts/
+cache/
+typechain-types/
+frontend/build/
+subgraph/build/
+subgraph/generated/
+
+# Environment files
+.env
+.env.local
+
+# Deployment data
+deployments/
+
+# Coverage
+coverage/
+coverage.json
+
+# Gas reports
+gas-report.txt
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Docker volumes
+postgres_data/
+ipfs_data/

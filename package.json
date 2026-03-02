@@ -1,0 +1,43 @@
+{
+  "name": "decentralized-weather-oracle-subgraph",
+  "version": "1.0.0",
+  "description": "A decentralized weather data oracle using Chainlink Any API with a Graph Protocol subgraph for historical data indexing",
+  "scripts": {
+    "compile": "npx hardhat compile",
+    "test": "npx hardhat test",
+    "test:coverage": "npx hardhat coverage",
+    "deploy:localhost": "npx hardhat run scripts/deploy.js --network localhost",
+    "deploy:sepolia": "npx hardhat run scripts/deploy.js --network sepolia",
+    "request-weather:localhost": "npx hardhat run scripts/request-weather.js --network localhost",
+    "request-weather:sepolia": "npx hardhat run scripts/request-weather.js --network sepolia",
+    "fund-link:localhost": "npx hardhat run scripts/fund-link.js --network localhost",
+    "fund-link:sepolia": "npx hardhat run scripts/fund-link.js --network sepolia",
+    "simulate:localhost": "npx hardhat run scripts/simulate-weather-reports.js --network localhost",
+    "simulate:sepolia": "npx hardhat run scripts/simulate-weather-reports.js --network sepolia",
+    "node": "npx hardhat node",
+    "clean": "npx hardhat clean",
+    "lint:sol": "npx solhint contracts/**/*.sol",
+    "test:gas": "REPORT_GAS=true npx hardhat test",
+    "test:coverage": "npx hardhat coverage"
+  },
+  "dependencies": {
+    "@chainlink/contracts": "^0.8.0",
+    "@openzeppelin/contracts": "^4.9.6"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "@nomicfoundation/hardhat-chai-matchers": "^2.0.0",
+    "@nomicfoundation/hardhat-ethers": "^3.0.0",
+    "@nomicfoundation/hardhat-network-helpers": "^1.0.0",
+    "@nomicfoundation/hardhat-verify": "^2.0.0",
+    "hardhat": "^2.22.0",
+    "hardhat-gas-reporter": "^1.0.10",
+    "solidity-coverage": "^0.8.0",
+    "ethers": "^6.11.0",
+    "chai": "^4.3.7",
+    "dotenv": "^16.4.0",
+    "solhint": "^4.5.0"
+  },
+  "license": "MIT",
+  "author": "Lakshmi Prasanna Duvvu"
+}
