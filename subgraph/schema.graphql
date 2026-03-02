@@ -1,0 +1,90 @@
+"""
+WeatherReport entity stores individual weather data submissions
+indexed from on-chain WeatherReported events.
+"""
+type WeatherReport @entity(immutable: true) {
+  "Unique identifier derived from the Chainlink requestId (bytes32)"
+  id: Bytes!
+
+  "The city for which weather data was requested"
+  city: String!
+
+  "Temperature value (multiplied by 100 for precision, e.g., 2150 = 21.50°C)"
+  temperature: Int!
+
+  "Human-readable weather description (e.g., 'Clear Sky', 'Warm')"
+  description: String!
+
+  "Block timestamp when the weather report was fulfilled"
+  timestamp: BigInt!
+
+  "Address of the user who initiated the weather request"
+  requester: Bytes!
+
+  "Block number where the event was emitted"
+  blockNumber: BigInt!
+
+  "Transaction hash of the fulfillment transaction"
+  transactionHash: Bytes!
+}
+
+"""
+WeatherRequest entity stores pending weather data requests
+indexed from on-chain WeatherRequested events.
+"""
+type WeatherRequest @entity {
+  "Unique identifier derived from the Chainlink requestId (bytes32)"
+  id: Bytes!
+
+  "The city for which weather data was requested"
+  city: String!
+
+  "Address of the user who initiated the request"
+  requester: Bytes!
+
+  "Whether the request has been fulfilled"
+  fulfilled: Boolean!
+
+  "Block timestamp when the request was made"
+  requestedAt: BigInt!
+
+  "Block number where the request event was emitted"
+  blockNumber: BigInt!
+
+  "Transaction hash of the request transaction"
+  transactionHash: Bytes!
+}
+
+"""
+DailySummary entity aggregates weather data by day for efficient querying.
+"""
+type DailySummary @entity {
+  "Unique identifier: date string (YYYY-MM-DD format approximation using day timestamp)"
+  id: ID!
+
+  "Number of weather reports on this day"
+  reportCount: Int!
+
+  "List of city names reported on this day"
+  cities: [String!]!
+
+  "Day start timestamp (Unix)"
+  dayTimestamp: BigInt!
+}
+
+"""
+GlobalStats entity tracks overall protocol statistics.
+"""
+type GlobalStats @entity {
+  "Singleton entity - always id '1'"
+  id: ID!
+
+  "Total number of weather requests made"
+  totalRequests: Int!
+
+  "Total number of weather reports fulfilled"
+  totalReports: Int!
+
+  "Total unique cities requested"
+  uniqueCities: Int!
+}
